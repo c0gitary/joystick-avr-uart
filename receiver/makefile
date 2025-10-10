@@ -9,7 +9,7 @@ main.hex: main.c
 	avr-objcopy -O ihex main.obj main.hex
 
 flash:
-	avrdude -p m328pb -c usbasp -b 115200 -U flash:w:main.hex
+	avrdude -p m328pb -c usbasp -U flash:w:main.hex
 
 clean:
 	del .\main.hex
