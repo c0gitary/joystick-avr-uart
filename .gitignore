@@ -1,7 +1,6 @@
 .vscode
-transmitter/tx.eep.hex
-transmitter/tx.hex
-transmitter/tx.obj
+transmitter/txr.hex
+transmitter/tx.o
 
-receiver/main.obj
-receiver/main.hex
+receiver/rx.o
+receiver/rxr.hex

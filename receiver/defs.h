@@ -1,19 +1,32 @@
-#ifndef DEFINES_H
-#define DEFINES_H
+
+#ifndef __ROBOT_DEFS_H__
+#define __ROBOT_DEFS_H__
 
 #ifndef __AVR_ATmega328PB__
     #define __AVR_ATmega328PB__
-#endif
+#endif // __AVR_ATmega328PB__
 
 #include <avr/io.h>
-#include <util/crc16.h>
 #include <avr/interrupt.h>
+#include <util/delay.h>
+#include <util/crc16.h>
+#include <stdint.h>
 
-#define __STATIC_INLINE static inline
-#define __HOT __attribute__((hot))
-#define __COLD __attribute__((cold))
-#define __NORETURN __attribute__((noreturn))
-#define __PACKED __attribute__((packed))
-#define __ALWAYS_INLINE __attribute__((always_inline))
+#define PIN_PWM_1 PB1
+#define PIN_PWM_2 PB2
+#define PIN_D1 PD7
+#define PIN_D2 PD4
+#define PIN_SDA PC4
+#define PIN_SCL PC5
 
-#endif // DEFINES_H
+#define PWM_MIN 83
+#define PWM_MAX 103
+#define PWM_MID 93
+
+#define ABS(__x) ((__x) < 0 ? -(__x) : (__x))
+
+#define MAP(x, inmin, inmax, outmin, outmax)\
+    ((x - inmin) * (outmax - outmin) / (inmax - inmin) + outmin)
+
+
+#endif // __ROBOT_DEFS_H__

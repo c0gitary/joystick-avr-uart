@@ -1,16 +1,31 @@
-cfwarn = -Wall -Wstrict-prototypes -Wl,--gc-sections -Wl,--relax
-cftun = -funsigned-char -funsigned-bitfields -fpack-struct -fshort-enums -ffunction-sections -fdata-sections
-cfopt = -O3 -lm -lprintf_flt
+CFWARN = -Wall -Wextra
+CFOPT = -O3
+CFDEFS = -DF_CPU=16000000UL -DBAUD=9600
+CFLAGS = -mmcu=atmega328pb $(CFDEFS) $(CFWARN) $(CFOPT)
 
-all: clean main.hex
+__PROJECT__ = rxr
+__MCU__ = m328pb
+__PROGRAMMER__ = usbasp
+__TARGET__ = $(__PROJECT__).hex
+__ELF__ = $(__PROJECT__).elf
+__SRC__ = rx.c uart.c packet.c pwm.c motor.c
+__OBJ__ = $(__SRC__:.c=.o)
 
-main.hex: main.c
-	avr-gcc -std=gnu99 $(cfopt) $(cftun) $(cfwarn) -mmcu=atmega328pb -DF_CPU=16000000 -DBAUD=9600 main.c -o main.obj
-	avr-objcopy -O ihex main.obj main.hex
+all: $(__TARGET__)
 
-flash:
-	avrdude -p m328pb -c usbasp -U flash:w:main.hex
+$(__TARGET__): $(__ELF__)
+	avr-objcopy -O ihex -R .eeprom $(__ELF__) $(__TARGET__)
+
+$(__ELF__): $(__OBJ__)
+	avr-gcc $(CFLAGS) -o $(__ELF__) $(__OBJ__) -lm
+
+%.o: %.c
+	avr-gcc $(CFLAGS) -c $< -o $@
+
+flash: $(__TARGET__)
+	avrdude -p $(__MCU__) -c $(__PROGRAMMER__) -U flash:w:$(__TARGET__)
 
 clean:
-	del .\main.hex
-	del .\main.obj
+	rm -f $(__OBJ__) $(__TARGET__) $(__ELF__)
+
+.PHONY: clean flash all
