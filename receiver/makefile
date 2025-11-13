@@ -11,7 +11,7 @@ __ELF__ = $(__PROJECT__).elf
 __SRC__ = rx.c uart.c packet.c pwm.c motor.c
 __OBJ__ = $(__SRC__:.c=.o)
 
-all: $(__TARGET__)
+all: clean $(__TARGET__)
 
 $(__TARGET__): $(__ELF__)
 	avr-objcopy -O ihex -R .eeprom $(__ELF__) $(__TARGET__)

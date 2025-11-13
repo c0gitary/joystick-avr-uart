@@ -11,6 +11,7 @@ pwm_init(void)
     OCR1B = 0;
 }
 
+
 void
 pwm_write(const uint8_t pinPwm, const uint8_t val)
 {

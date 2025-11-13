@@ -9,7 +9,7 @@ __motor_update(const struct Motor* motor)
 }
 
 
-void 
+void
 motor_init(struct Motor* motor, const struct Packet* packet)
 {
     motor->speed1 = 0;
@@ -18,8 +18,21 @@ motor_init(struct Motor* motor, const struct Packet* packet)
 }
 
 
-void 
+void
+motor_stop(struct Motor* motor)
+{
+    motor->speed1 = MOTOR_LEFT_STOP;
+    motor->speed2 = MOTOR_RIGHT_STOP;
+    __motor_update(motor);
+}
+
+
+void
 motor_write(struct Motor* motor)
 {
+    const int8_t kx = MAP(motor->packet->s1x, 0, 1023, -10, 10);
+    const int8_t ky = MAP(motor->packet->s1y, 0, 1023, -10, 10);
+    motor->speed2 = PWM_MID + (ky - kx);
+    motor->speed1 = PWM_MID - (ky + kx);
     __motor_update(motor);
 }

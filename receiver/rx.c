@@ -3,6 +3,7 @@
 #include "pwm.h"
 #include "motor.h"
 
+
 int
 main(void)
 {
@@ -15,13 +16,22 @@ main(void)
     pwm_init();
 
     motor_init(&motor, &packet);
+    motor_stop(&motor);
+
+    sei();
 
     while(1)
     {
+
         if(packet_receive(&packet))
         {
             motor_write(&motor);
             PORTB ^= _BV(5);
         }
+        else
+        {
+            motor_stop(&motor);
+        }
+
     }
 }

@@ -23,6 +23,17 @@
 #define PWM_MAX 103
 #define PWM_MID 93
 
+#define MOTOR_RIGHT_MAX_SPEED PWM_MAX
+#define MOTOR_RIGHT_STOP PWM_MID
+#define MOTOR_RIGHT_MIN_SPEED PWM_MIN
+#define MOTOR_LEFT_MAX_SPEED PWM_MIN
+#define MOTOR_LEFT_STOP PWM_MID
+#define MOTOR_LEFT_MIN_SPEED PWM_MAX
+
+#define LED_ON PORTB |= _BV(5);
+#define LED_OFF PORTB &= ~_BV(5);
+
+
 #define ABS(__x) ((__x) < 0 ? -(__x) : (__x))
 
 #define MAP(x, inmin, inmax, outmin, outmax)\

@@ -3,6 +3,8 @@
 #include "adc.h"
 #include "packet.h"
 
+
+
 int
 main(void)
 {
@@ -27,6 +29,6 @@ main(void)
 
         packet_send(&packet);
 
-        _delay_ms(50);
+        // _delay_ms(50);
     }
 }

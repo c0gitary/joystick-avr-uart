@@ -15,6 +15,8 @@ struct Motor
 
 void motor_init(struct Motor*, const struct Packet*);
 
+void motor_stop(struct Motor*);
+
 void motor_write(struct Motor*);
 
 #endif // __MOTOR_H__

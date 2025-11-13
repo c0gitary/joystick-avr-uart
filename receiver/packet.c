@@ -5,25 +5,23 @@ packet_receive(struct Packet* packet)
 {
     uint8_t* data = (uint8_t*)packet;
     uint8_t sync_count = 0;
+    uint8_t timeout = 0;
 
     while(sync_count < 2)
     {
-        uint8_t byte = uart_receive_byte();
+        const uint8_t byte = uart_receive_byte();
         if(byte == 'a' && sync_count == 0) sync_count = 1;
         else if(byte == 'b' && sync_count == 1) sync_count = 2;
         else sync_count = 0;
-
     }
 
     for(uint8_t i = 0; i < sizeof(struct Packet); i++)
     {
         data[i] = uart_receive_byte();
     }
-    // PORTB ^= _BV(5);
-
-
     return (packet_crc16(packet) == packet->crc16);
 }
+
 
 uint16_t
 packet_crc16(const struct Packet* packet)
