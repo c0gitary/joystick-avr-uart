@@ -8,7 +8,7 @@ __MCU__ = m328pb
 __PROGRAMMER__ = usbasp
 __TARGET__ = $(__PROJECT__).hex
 __ELF__ = $(__PROJECT__).elf
-__SRC__ = rx.c uart.c packet.c pwm.c motor.c
+__SRC__ = rx.c uart.c packet.c pwm.c motor.c twi.c matrix_8x8.c ledline.c
 __OBJ__ = $(__SRC__:.c=.o)
 
 all: clean $(__TARGET__)

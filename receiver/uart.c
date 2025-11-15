@@ -5,7 +5,7 @@ uart_init(const uint16_t ubrr)
 {
     UBRR1L = (uint8_t)(ubrr & 0xFF);
     UBRR1H = (uint8_t)(ubrr >> 8);
-    UCSR1B = _BV(RXEN0) | _BV(RXCIE1);
+    UCSR1B = _BV(RXEN0);
     UCSR1C = _BV(UCSZ01) | _BV(UCSZ00);
 }
 

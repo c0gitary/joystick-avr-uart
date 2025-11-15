@@ -39,5 +39,11 @@
 #define MAP(x, inmin, inmax, outmin, outmax)\
     ((x - inmin) * (outmax - outmin) / (inmax - inmin) + outmin)
 
+#define CONSTRAIN(value, min_val, max_val) \
+    ((value) < (min_val) ? (min_val) : ((value) > (max_val) ? (max_val) : (value)))
+
+
+#define MBLOCK(__x) do {__x;} while(0)
+
 
 #endif // __ROBOT_DEFS_H__

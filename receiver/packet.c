@@ -5,7 +5,6 @@ packet_receive(struct Packet* packet)
 {
     uint8_t* data = (uint8_t*)packet;
     uint8_t sync_count = 0;
-    uint8_t timeout = 0;
 
     while(sync_count < 2)
     {
