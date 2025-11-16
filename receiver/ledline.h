@@ -11,10 +11,17 @@ struct RGBColor
     uint8_t b;
 };
 
-void ledline_init(const uint8_t dpin);
+struct LedlineData
+{
+    uint8_t pin;
+    uint8_t count;
+    struct RGBColor color;
+};
 
-void ledline_set_color(const uint8_t dpin, struct RGBColor* color);
+void ledline_init(struct LedlineData* lld);
 
-void ledline_clear(const uint8_t dpin);
+void ledline_update(struct LedlineData* lld);
+
+void ledline_clear(struct LedlineData* lld);
 
 #endif // __LEDLINE_H__

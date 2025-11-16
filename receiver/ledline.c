@@ -40,26 +40,31 @@ __send_byte(uint8_t __pin, uint8_t __byte)
 
 
 void
-ledline_init(const uint8_t dpin)
+ledline_init(struct LedlineData* lld)
 {
-    DDRD |= _BV(dpin);
-    PORTD &= ~_BV(dpin);
+    DDRD |= _BV(lld->pin);
+    PORTD &= ~_BV(lld->pin);
 }
 
-
 void
-ledline_set_color(const uint8_t dpin, struct RGBColor* color)
+ledline_update(struct LedlineData* lld)
 {
-    __send_byte(dpin, color->g);
-    __send_byte(dpin, color->r);
-    __send_byte(dpin, color->b);
+    for(uint8_t i = lld->count; i; i--)
+    {
+        __send_byte(lld->pin, lld->color.g);
+        __send_byte(lld->pin, lld->color.r);
+        __send_byte(lld->pin, lld->color.b);
+    }
 }
 
-
 void
-ledline_clear(const uint8_t dpin)
+ledline_clear(struct LedlineData* lld)
 {
-    __send_byte(dpin, 0);
-    __send_byte(dpin, 0);
-    __send_byte(dpin, 0);
+    lld->color = (struct RGBColor){0, 0, 0};
+    for(uint8_t i = lld->count; i; i--)
+    {
+        __send_byte(lld->pin, lld->color.r);
+        __send_byte(lld->pin, lld->color.g);
+        __send_byte(lld->pin, lld->color.b);
+    }
 }

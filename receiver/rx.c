@@ -37,8 +37,12 @@ main(void)
 {
     struct Packet packet;
     struct Motor motor;
+    struct LedlineData ledline1 = {
+      .count = 13,
+      .pin = PIN_D2,
+      .color = (struct RGBColor){255, 255, 255}
+    };
 
-    struct RGBColor color1 = {255, 255, 255};
 
     DDRB |= _BV(PB5);
     DDRD |= _BV(PIN_D2);
@@ -48,20 +52,16 @@ main(void)
     uart_init(103);
     twi_init();
     pwm_init();
-    ledline_init(PIN_D2);
+    ledline_init(&ledline1);
     motor_init(&motor, &packet);
 
-
     motor_stop(&motor);
-
 
     uint8_t curImg = 0;
     uint16_t counter = 0;
 
     matrix_send_image(MATRIX_ADDR_0, matrix_e);
     matrix_send_image(MATRIX_ADDR_1, matrix_e);
-
-
 
     while(1)
     {
@@ -72,13 +72,13 @@ main(void)
 
             if(packet.key1)
             {
-                ledline_set_color(PIN_D2, &color1);
+                ledline1.color = (struct RGBColor){255, 255, 255};
             }
             else
             {
-                ledline_clear(PIN_D2);
+                ledline1.color = (struct RGBColor){0, 0, 0};
             }
-
+            ledline_update(&ledline1);
             PORTB ^= _BV(5);
         }
 
