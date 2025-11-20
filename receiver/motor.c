@@ -32,7 +32,7 @@ motor_write(struct Motor* motor)
 {
     const int8_t kx = MAP(motor->packet->s1x, 0, 1023, -10, 10);
     const int8_t ky = MAP(motor->packet->s1y, 0, 1023, -10, 10);
-    motor->speed2 = PWM_MID + (ky - kx);
-    motor->speed1 = PWM_MID - (ky + kx);
+    motor->speed1 = PWM_MID + (ky - kx);
+    motor->speed2= PWM_MID - (ky + kx);
     __motor_update(motor);
 }

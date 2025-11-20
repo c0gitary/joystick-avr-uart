@@ -1,5 +1,5 @@
 CFWARN = -Wall -Wextra
-CFOPT = -O3
+CFOPT = -Os
 CFDEFS = -DF_CPU=16000000UL -DBAUD=9600
 CFLAGS = -mmcu=atmega328pb $(CFDEFS) $(CFWARN) $(CFOPT)
 

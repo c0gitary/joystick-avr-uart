@@ -20,6 +20,16 @@ uart_available(void)
 uint8_t
 uart_receive_byte(void)
 {
-    while(!uart_available()){}
+    // uint8_t timeout = 0;
+    while(!uart_available())
+    {
+        // timeout++;
+
+        // if(timeout == 254) 
+        // {
+        //     PORTB ^= _BV(5);
+        //     return 'e';
+        // }
+    }
     return UDR1;
 }

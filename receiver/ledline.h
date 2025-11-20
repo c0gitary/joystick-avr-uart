@@ -24,4 +24,6 @@ void ledline_update(struct LedlineData* lld);
 
 void ledline_clear(struct LedlineData* lld);
 
+void ledline_clear_image(struct LedlineData* lld);
+
 #endif // __LEDLINE_H__

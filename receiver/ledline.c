@@ -12,7 +12,8 @@
     __asm__ volatile("nop");\
     __asm__ volatile("nop")
 
-#define __NOP1() __asm__ volatile("nop")
+#define __NOP1() \
+    __asm__ volatile("nop")
 
 static inline
 void
@@ -46,16 +47,18 @@ ledline_init(struct LedlineData* lld)
     PORTD &= ~_BV(lld->pin);
 }
 
+
 void
 ledline_update(struct LedlineData* lld)
 {
     for(uint8_t i = lld->count; i; i--)
     {
-        __send_byte(lld->pin, lld->color.g);
         __send_byte(lld->pin, lld->color.r);
+        __send_byte(lld->pin, lld->color.g);
         __send_byte(lld->pin, lld->color.b);
     }
 }
+
 
 void
 ledline_clear(struct LedlineData* lld)
@@ -66,5 +69,17 @@ ledline_clear(struct LedlineData* lld)
         __send_byte(lld->pin, lld->color.r);
         __send_byte(lld->pin, lld->color.g);
         __send_byte(lld->pin, lld->color.b);
+    }
+}
+
+
+void
+ledline_clear_image(struct LedlineData* lld)
+{
+    for(uint8_t i = lld->count; i; i--)
+    {
+        __send_byte(lld->pin, 0);
+        __send_byte(lld->pin, 0);
+        __send_byte(lld->pin, 0);
     }
 }
