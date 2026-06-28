@@ -1,4 +1,0 @@
-CompileFlags:
-    Add:
-    -   "-I/home/asadov/Programs/avr-gcc-14.1.0-x64-linux/avr/include"
-    -   "-std=c99"
